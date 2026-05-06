@@ -111,7 +111,11 @@ a:hover {
 
 <h2>What I don't know</h2>
 
-<p>The structural approach has its own failure modes. The most obvious: if a user simply runs ChatGPT on the content and pastes the answer to the comprehension check, you've replicated the same AI-vs-AI loop one layer up. Identity verification at session start helps but doesn't fully solve it. Time-locked content rendering, behavioral signals during the read, and structured-feedback validation that's hard to fake all reduce the surface area, but I don't claim any of them are bulletproof.</p>
+<p>The structural approach has its own failure modes. The most obvious failure mode: a user runs an LLM on the content and pastes the answer to the comprehension check. The comprehension check alone can't stop this — and the platform isn't built to assume it can. The defense is structural rather than puzzle-based.</p>
+  
+<p>Content is rendered to canvas, not DOM, so it can't be trivially fed to an LLM without OCR overhead. Invisible prompt-injection canaries flag any session that ingests the page through an LLM. Paste detection and keystroke dynamics catch out-of-distribution input patterns. Focus telemetry registers tab-switches to ChatGPT or similar tools. Payments sit in escrow until reviewed, with risk scores sorted highest-first. Identity is bound at signup via Stripe KYC; three strikes against a verified identity ends the account permanently, and the same person can't re-verify.</p>
+  
+<p>Each layer alone is defeatable. Defeating all of them at once, repeatedly, while staying under the strike threshold, is the specific economic problem the architecture is designed to make unprofitable. Whether it succeeds at scale is an empirical question the pilot will start to answer.</p>
 
 <p>Supply also has to scale faster than demand, because audiences deplete per-advertiser. And the comprehension-check itself has to be designed carefully — too easy and it's gameable; too hard and you scare off legitimate readers.</p>
 
